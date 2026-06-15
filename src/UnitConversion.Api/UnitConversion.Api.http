@@ -1,0 +1,59 @@
+@host = http://localhost:5103
+
+### List every category and its units
+GET {{host}}/api/v1/units
+Accept: application/json
+
+### List the units in a single category
+GET {{host}}/api/v1/units/length
+Accept: application/json
+
+### Length: 100 meters -> feet
+POST {{host}}/api/v1/conversions
+Content-Type: application/json
+
+{
+  "value": 100,
+  "from": "m",
+  "to": "ft"
+}
+
+### Temperature: 100 Celsius -> Fahrenheit (units resolved by name)
+POST {{host}}/api/v1/conversions
+Content-Type: application/json
+
+{
+  "value": 100,
+  "from": "Celsius",
+  "to": "Fahrenheit"
+}
+
+### Mass: 1 kilogram -> pounds
+POST {{host}}/api/v1/conversions
+Content-Type: application/json
+
+{
+  "value": 1,
+  "from": "kg",
+  "to": "lb"
+}
+
+### Error: incompatible units (length -> mass) returns 400 ProblemDetails
+POST {{host}}/api/v1/conversions
+Content-Type: application/json
+
+{
+  "value": 1,
+  "from": "m",
+  "to": "kg"
+}
+
+### Error: unknown unit returns 400 ProblemDetails
+POST {{host}}/api/v1/conversions
+Content-Type: application/json
+
+{
+  "value": 1,
+  "from": "flarb",
+  "to": "m"
+}
